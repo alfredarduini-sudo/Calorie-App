@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Calorie Counter</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
+        
+
+
+        <link rel="stylesheet" href="https://code.jquery.com/mobile/1.3.2/jquery.mobile-1.3.2.min.css" />
+        <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
+        <script src="https://code.jquery.com/mobile/1.3.2/jquery.mobile-1.3.2.min.js"></script>
+        <script src="scripts/foodList.js"></script>
+        <script src="scripts/navigation.js"></script>
+        <script src="scripts/user.js"></script>
+        <script src="scripts/entries.js"></script>
+        <script src="scripts/calculations.js"></script>
+        <script src="scripts/graph.js"></script>
+
+    </head>
+
+    <body>
+       
+
+        <!--home page with menu-->
+        <div data-role="page" id="pageHome">
+
+            <div data-role="header">
+                <a href="#pageHome" data-role="button" data-icon="bars" data-iconpos="left" data-inline="true" >Home</a>
+                <h1>Calorie Counter</h1>
+            </div>
+            <div data-role="content">
+                <canvas id="currentDailyCal" width="400" height="200" style="border: 1px solid #000000;">    
+                </canvas>
+                <div id="welcomeArea" class="ui-body ui-body-a ui-corner-all">
+                    <h3 id="welcomeName"></h3>
+                    <p>
+                        <strong>Current Weight:</strong>
+                        <span id="welcomeWeight"></span>
+                    </p>
+                    <p>
+                        <strong>Daily Energy Expenditure</strong>
+                        <span id="welcomeEnergy"></span>
+                    </p>
+                </div>
+                <div data-role="controlgroup">
+                    <a href="#pageCalorieEnt" data-role="button">Calorie Entry</a>
+                    <a href="#pageCalorieGraph" data-role="button">Calorie Graph</a>
+                    <a href="#pageWeightEnt" data-role="button">Weight Entry</a>
+                    <a href="#pageWeightGraph" data-role="button">Weight Graph</a>
+                    <a href="#pageChange" data-role="button">Change Information</a>
+                </div>
+            </div>
+        </div>
+
+        <!--Basic information-->
+        <div data-role="page" id="pageChange">
+            <div data-role="header">
+                <a href="#pageHome" data-role="button" data-icon="bars" data-iconpos="left" data-inline="true" >Home</a>
+                <h1>User Information</h1>
+            </div>
+
+            <div data-role="content">
+                <form id="frmUserForm" action="" onsubmit="return false;">
+                    <div data-role="fieldcontain">
+                        <label for="txtFirstName">First Name: </label>
+                        <input type="text" placeholder="First Name" name="txtFirstName" data-mini="false" id="txtFirstName" value="" required>
+                    </div>
+                    <div data-role="fieldcontain">
+                        <label for="txtLastName">Last Name: </label>
+                        <input type="text" placeholder="Last Name" name="txtLastName" data-mini="false" id="txtLastName" value="" required>
+                    </div>
+                    <div data-role="fieldcontain">
+                        <label for="datBirthDate">Birth Date: </label>
+                        <input type="date" name="datBirthDate" data-mini="false" id="datBirthDate" value="" required>
+                    </div>
+                    <div data-role="fieldcontain">
+                        <label for="changePassword">Edit Password: </label>
+                        <input type="password" placeholder="New Password" name="changePassword" data-mini="false" id="changePassword" value="" required>
+                    </div>
+                    <div data-role="fieldcontain">
+                        <label for="numHeight">Height: </label>
+                        <input type="number" name="numHeight" data-mini="false" id="numHeight" value="" required>
+                        <select id="unitHeight" data-role="slider">
+                            <option value="cm">cm</option>
+                            <option value="in">in</option>
+                        </select>
+                    </div>
+                    <div data-role="fieldcontain">
+                        <label for="numStartWeight">Starting Weight: </label>
+                        <input type="number" name="numStartWeight" data-mini="false" id="numStartWeight" value="" required>
+                        <select id="unitStartWeight" data-role="slider">
+                            <option value="kg">kg</option>
+                            <option value="lb">lb</option>
+                        </select>
+                    </div>
+                    <div data-role="fieldcontain">
+                        <label for="slcSex" class="select">Sex: </label>
+                        <select name="slcSex" id="slcSex" data-mini="false" data-native-menu="false" required>
+                            <option value="">Select Sex</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div data-role="fieldcontain">
+                        <label for="numGoalWeight">Goal Weight: </label>
+                        <input type="number" name="numGoalWeight" data-mini="false" id="numGoalWeight" value="" required>
+                        <select id="unitGoalWeight" data-role="slider">
+                            <option value="kg">kg</option>
+                            <option value="lb">lb</option>
+                        </select>
+                    </div>
+                    <div data-role="fieldcontain">
+                        <label for="slcEnergy" class="select">Daily Energy Expenditure:</label>
+                        <select name="slcEnergy" id="slcEnergy" data-mini="false" data-native-menu="false" required>
+                            <option>Select Daily Energy</option>
+                            <option value="Sedentary">Sedentary (little to no exercise)</option>
+                            <option value="Light">Light Activity (1-3 times a week)</option>
+                            <option value="Moderate">Moderate Activity (3-5 times a week)</option>
+                            <option value="HeavyActive">Heavy Activity (6-7 times a week)</option>
+                            <option value="ExtremeActive">Extreme Activity(7 times a week and a physical job)</option>
+                        </select>
+                    </div>
+                    <input type="submit" id="btnUserUpdate" data-icon="check" data-iconpos="left" value="Update" data-inline="true">
+                </form>
+            </div>
+        </div>
+
+        <!--Weight Entry-->
+        <div data-role="page" id="pageWeightEnt">
+            <div data-role="header">
+                <a href="#pageHome" data-role="button" data-icon="bars" data-iconpos="left" data-inline="true" >Home</a>
+                <h1>Weight Records</h1>
+            </div>
+            <div data-role="content">
+                <!--Record of weight-->
+                <h3 align="center">Weight History</h3>
+                <div data-role="fieldcontain">
+                    <!--weight records-->
+                    <table id="tblWeight" class="ui-responsive table-stroke">
+                    </table>
+                </div>
+                <div data-role="fieldcontain">
+                    <a href="#pageNewWeight" id="btnAddWeight" data-role="button" data-icon="plus">Add Weight Entry</a>
+                    <a href="#" data-role="button" id="btnClearWeight" data-icon="delete">Clear Weight History</a>
+                </div>
+            </div>
+        </div>
+
+        <!--New Weight entry-->
+        <div data-role="page" id="pageNewWeight">
+            <div data-role="header">
+                <a href="#pageHome" data-role="button" data-icon="bars" data-iconpos="left" data-inline="true" >Home</a>
+                <h1>New Weight Record</h1>
+            </div>
+            <div data-role="content">
+                <form id="frmNewWeight" action="">
+                    <div data-role="fieldcontain">
+                        <label for="datWeight">Date: </label>
+                        <input type="date" name="datWeight" data-mini="false" id="datWeight" value="">
+                    </div>
+                    <div data-role="fieldcontain">
+                        <label for="numNewWeight">New Weight: </label>
+                        <input type="number" name="numNewWeight" data-mini="false" id="numNewWeight" value="" required>
+                        <select id="unitNewWeight" data-role="slider">
+                            <option value="kg">kg</option>
+                            <option value="lb">lb</option>
+                        </select>
+                    </div>
+                    <input type="submit" id="btnSubmitWeight" value="Save">
+                </form>
+            </div>
+        </div>
+
+        <!--Calorie Entry-->
+        <div data-role="page" id="pageCalorieEnt">
+            <div data-role="header">
+                <a href="#pageHome" data-role="button" data-icon="bars" data-iconpos="left" data-inline="true" >Home</a>
+                <h1>Calorie Records</h1>
+            </div>
+            <div data-role="content">
+                <h3 align="center">Calories History</h3>
+                <div data-role="fieldcontain">
+                    <!--records for calories-->
+                    <table id="tblCalories" class="ui-responsive table-stroke">
+                    </table>
+                </div>
+                <div data-role="fieldcontain">
+                    <a href="#pageNewCalorieForm" id="btnAddCalorie" data-role="button" data-icon="plus">Add Calories</a>
+                    <a href="#" data-role="button" id="btnClearCalories" data-role="button" data-icon="delete">Clear Calories</a>
+                </div>
+            </div>
+        </div>
+
+        <!--Calorie record entry-->
+        <div data-role="page" id="pageNewCalorieForm">
+           <div data-role="header">
+                <a href="#pageHome" data-role="button" data-icon="bars" data-iconpos="left" data-inline="true" >Home</a>
+                <h1>Calorie New Entry</h1>
+            </div>
+            <div data-role="content">
+                <form id="frmNewCalories" action="">
+                    
+                        <div data-role="fieldcontain">
+                            <label for="datCalorie">Date: </label>
+                            <input type="date" id="datCalorie">
+                        </div>
+                        <div data-role="fieldcontain">
+                            <label for="selectedFood">Selected Food: </label>
+                            <input type="text" id="selectedFood" readonly>
+                        </div>
+                        <div data-role="fieldcontain">
+                            <label for="selectedCalories">Selected Food Calories: </label>
+                            <input type="number" id="selectedCalories" readonly>
+                        </div>
+                        <div data-role="fieldcontain">
+                            <label for="foodSearch">Search Food: </label>
+                            <input type="text" id="foodSearch" placeholder="Food Item">
+                            <ul id="lsOfFood" data-role="listview" data-inset="true"></ul>
+                        </div>
+                    <input type="submit" id="btnSubmitCal" value="Save">
+                </form>
+            </div>
+        </div>
+
+        <!--Weight grapgh-->
+        <div data-role="page" id="pageWeightGraph" class="test">
+            <div data-role="header">
+                <a href="#pageHome" data-role="button" data-icon="bars" data-iconpos="left" data-inline="true" >Home</a>
+                <h1>Weight Graph</h1>
+            </div>
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Weight</h3>
+                </div>
+                <div class="panel-body">
+                    <canvas id="WeightGraph" width="500" height="500" style="border: 1px solid #000000;"></canvas>
+                    </div>
+                </div>
+                <div data-role="content">
+                <h4>Description</h4>
+                <p>Graph is used to track weight fluctuations that are happening or how close you are to your goal weight.</p>
+                <p>The Green line indicates the Weight that ahs been entered on different days.</p>
+                <p>The dotted blue line is the goal weight that you have set to acheive.</p>
+            </div>
+        </div>
+
+        <!--calorie graph-->
+        <div data-role="page" id="pageCalorieGraph" class="test">
+            <div data-role="header">
+                <a href="#pageHome" data-role="button" data-icon="bars" data-iconpos="left" data-inline="true" >Home</a>
+                <h1>Calorie Graph</h1>
+            </div>
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Daily Calories</h3>
+                </div>
+                <div class="panel-body">
+                    <canvas id="CalorieGraph" width="500" height="500" style="border: 1px solid #000000;"></canvas>
+                    </div>
+            </div>
+            <div data-role="content">
+                <h4>Description</h4>
+                <p>Graph displays both the goal calories and the total daily calories consumed.</p>
+                <p>The red line indicates the calories that have been consumed each day.</p>
+                <p>The dotted blue line is the recommended calories to consume to be able to achieve the goal weight.</p>
+            </div>
+            </div>
+        
+
+    </body>
+</html>
